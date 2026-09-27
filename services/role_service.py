@@ -1,6 +1,5 @@
 import os
 import yaml
-from utils.file_finder import FileFinder
 
 
 class RoleService:

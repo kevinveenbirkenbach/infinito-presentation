@@ -1,12 +1,12 @@
 import os
-from flask import Flask, render_template
+from flask import Flask, abort, render_template
 from services.market_service import MarketService
 from services.role_service import RoleService
 from services.bundle_service import BundleService
 from services.app_url_service import AppUrlService
 from services.docs_link_service import DocsLinkService
-from services.template_service import TemplateService
 from services.slide_service import SlideService
+from utils.base_config_loader import BaseConfigLoader
 from utils.background_helper import get_background
 from utils.headline_extractor import extract_first_headline
 from services.color_scheme_service import ColorSchemeService
@@ -20,12 +20,13 @@ ROLES_PATH = "/source/roles"
 BUNDLES_PATH = "/source/inventories/bundles"
 
 # Initialize Services
+config = BaseConfigLoader(CONFIG_PATH)
+audiences = config.get("audiences")
 market_service = MarketService(MARKETS_PATH)
 role_service = RoleService(ROLES_PATH)
 bundle_service = BundleService(BUNDLES_PATH)
 app_url_service = AppUrlService(CONFIG_PATH)
 docs_link_service = DocsLinkService(CONFIG_PATH)
-template_service = TemplateService(app.template_folder)
 slide_service = SlideService()
 color_scheme_service = ColorSchemeService(
     base_color=app_url_service.get("base_color"),
@@ -43,10 +44,10 @@ def inject_markets():
     return dict(markets=market_service.load_all_markets())
 
 @app.template_global()
-def headlines(subdir):
+def headlines(files):
     return [
         {"id": section_id, "headline": headline}
-        for file in template_service.list_snippets(subdir)
+        for file in files
         for section_id, headline in [extract_first_headline(os.path.join(app.template_folder, file))]
         if headline
     ]
@@ -75,12 +76,6 @@ def bundles(kind):
     return bundle_service.list_bundles(kind)
 
 
-@app.template_global()
-def snippets(subdir):
-    """Return list of snippet files for a given subdirectory."""
-    return template_service.list_snippets(subdir)
-
-
 @app.before_request
 def register_slide_extractor():
     """Register extract_slide globally in Jinja2 environment."""
@@ -89,8 +84,23 @@ def register_slide_extractor():
 
 @app.route('/')
 def index():
-    """Render the main presentation page."""
-    return render_template('index.html.j2')
+    """Render the audience selection."""
+    return render_template('index.html.j2', audiences=audiences)
+
+
+@app.route('/<audience_id>')
+def presentation(audience_id):
+    """Render the presentation for one audience."""
+    if audience_id not in audiences:
+        abort(404)
+    audience = audiences[audience_id]
+    return render_template(
+        'presentation.html.j2',
+        audience=audience,
+        slides=[f"slides/{name}.html.j2" for name in audience["slides"]],
+        email=config.get("contact_email"),
+    )
+
 
 if __name__ == "__main__":
     # Read host, port and debug from environment (with sensible defaults)

@@ -1,35 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infinito.Nexus Presentation</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/league.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mermaid/6.0.0/mermaid.css"/>
-</head>
-<body>
-    <div class="reveal">
-        <div class="slides">
-        <section {{ background('title') }}>
-            <h1><a href="https://infinito.nexus/">Infinito.Nexus</a></h1>
-            <h3>Cyber Master - Infrastructure Solutions</h3>
-            <p>By
-                <a href="https://www.veen.world/">Kevin Veen-Birkenbach</a>
-            </p>
-        </section>
-        {% set headline = 'Agenda' %}
-        {% set path = 'slides/' %}
-        {% set beaver = 'agenda' %}
-        {% include 'macros/list_and_include.html.j2' %}
-        </div>
+{% extends 'base.html.j2' %}
+{% block slides %}
+<section {{ background('title') }}>
+    <h1><a href="https://infinito.nexus/">Infinito.Nexus</a></h1>
+    <h3>Who is this presentation for?</h3>
+    <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+        {% for audience_id, audience in audiences.items() %}
+            <a class="btn btn-outline-light btn-lg" href="{{ url_for('presentation', audience_id=audience_id) }}">
+                <i class="{{ audience.icon }}"></i> {{ audience.title }}
+            </a>
+        {% endfor %}
     </div>
-    <link rel="stylesheet" href="/static/css/custom.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js-mermaid-plugin@11.4.1/plugin/mermaid/mermaid.js"></script>
-    <script src="static/js/base.js"></script>
-</body>
-</html>
+</section>
+{% endblock %}

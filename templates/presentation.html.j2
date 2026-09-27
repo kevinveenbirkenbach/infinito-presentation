@@ -1,0 +1,18 @@
+{% extends 'base.html.j2' %}
+{% block title %}Infinito.Nexus for {{ audience.title }}{% endblock %}
+{% block slides %}
+<section {{ background('title') }}>
+    <h1><a href="https://infinito.nexus/">Infinito.Nexus</a></h1>
+    <h3>Cyber Master - Infrastructure Solutions</h3>
+    <h4><i class="{{ audience.icon }}"></i> for {{ audience.title }}</h4>
+    <p>By
+        <a href="https://www.veen.world/">Kevin Veen-Birkenbach</a>
+    </p>
+    <p class="fs-6"><a href="{{ url_for('index') }}">Choose another audience</a></p>
+</section>
+{% from 'macros/list_base.html.j2' import beaver_list_base %}
+{{ beaver_list_base('Agenda', headlines(slides), 'agenda') }}
+{% for file in slides %}
+    {% include file %}
+{% endfor %}
+{% endblock %}

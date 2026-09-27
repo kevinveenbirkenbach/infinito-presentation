@@ -3,3 +3,55 @@ content_base_url: "https://github.com/kevinveenbirkenbach/infinito-presentation/
 code_base_url:    "https://github.com/infinito-nexus/core/tree/main/"
 app_domain:       "infinito.nexus"
 base_color:       "#662a00"
+contact_email:    "contact@infinito.nexus"
+audiences:
+  user:
+    title: "Users"
+    icon:  "fas fa-user"
+    slides:
+      - audiences/user
+      - vision
+      - webservices
+      - workstation
+      - bundles
+      - qa
+      - closing
+  investor:
+    title: "Investors"
+    icon:  "fas fa-chart-line"
+    slides:
+      - audiences/investor
+      - situation
+      - market
+      - vision
+      - history
+      - bundles
+      - roadmap
+      - community
+      - qa
+      - closing
+  customer:
+    title: "Customers"
+    icon:  "fas fa-briefcase"
+    slides:
+      - audiences/customer
+      - situation
+      - vision
+      - bundles
+      - webservices
+      - enterprise
+      - qa
+      - closing
+  developer:
+    title: "Developers"
+    icon:  "fas fa-code"
+    slides:
+      - audiences/developer
+      - vision
+      - technology
+      - webservices
+      - workstation
+      - roadmap
+      - community
+      - qa
+      - closing

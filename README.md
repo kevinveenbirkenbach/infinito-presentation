@@ -4,14 +4,13 @@
 
 This is a **[Reveal.js](https://revealjs.com/)**-based presentation for **Infinito.Nexus** showcasing the platform's key features, benefits, and target audiences. It provides a comprehensive overview specifically designed for:
 
-- **Administrators** 🔧
-- **Developers** 💻
-- **End-Users** 👨‍💻
-- **Businesses** 💼
+- **Users** 👨‍💻
 - **Investors** 💰
+- **Customers** 💼
+- **Developers** 💻
 
 ### Overview
-This presentation is intended to introduce **Infinito.Nexus** and highlight its functionalities, use cases, and benefits across different user groups. Whether you're an administrator, developer, end-user, business leader, or investor, this presentation will help you understand how Infinito.Nexus can simplify infrastructure management and empower your organization.
+This presentation is intended to introduce **Infinito.Nexus** and highlight its functionalities, use cases, and benefits across different user groups. Whether you're a user, investor, customer, or developer, this presentation will help you understand how Infinito.Nexus can simplify infrastructure management and empower your organization.
 
 ### Installation 📦
 To install the presentation, use **Kevin's Package Manager** under the alias `infinito-presentation`.
@@ -30,7 +29,7 @@ To install the presentation, use **Kevin's Package Manager** under the alias `in
 
 ### Features ✨
 - **Fully automated slides** showcasing **Infinito.Nexus**.
-- Sections dedicated to different target audiences: administrators, developers, businesses, and investors.
+- A dedicated deck per audience: users, investors, customers, and developers, built from shared slides.
 - Integrated **Markdown** and **Jinja2 templates** for dynamic content rendering.
 - **Responsive** and visually appealing using **Reveal.js** with **black theme**.
 
@@ -42,6 +41,8 @@ infinito-presentation up
 ```
 
 This will start a **Flask** server hosting the Reveal.js presentation at `http://localhost:5000`.
+
+The start page asks for the audience. Each audience has its own deck, reachable directly under `/user`, `/investor`, `/customer` and `/developer`. The slides of each deck and their order are defined under `audiences` in [config.yml](config.yml).
 
 ### Contributing 💡
 Feel free to fork, improve, and contribute to this presentation! If you have any questions or suggestions, feel free to open an issue or submit a pull request.
