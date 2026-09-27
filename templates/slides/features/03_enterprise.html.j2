@@ -3,7 +3,7 @@
 <section>
     {% from 'macros/section.html.j2' import beaver_section %}
     {{ beaver_section('Enterprise', 'mars') }}
-    <section id="features-automated-deployment">
+    <section id="features-migration">
         <h2>Migration</h2>
         {{ extract_slide("content/features/Migration.md", "Key Points").content }}
     </section>
@@ -52,11 +52,12 @@
     </section>
 
     <section id="features-iam">
-        <h2>Infrastructure Monitoring & Maintenance</h2>
+        <h2>Identity & Access Management</h2>
         <ul>
-            <li>Continuous System Monitoring</li>
-            <li>Automated System Alerts</li>
-            <li>Optimizing System Performance</li>
+            <li>Central User Directory via LDAP</li>
+            <li>Single Sign-On via OIDC (Keycloak)</li>
+            <li>Role-based Access Control per Application</li>
+            <li>Optional Two-Factor Authentication</li>
         </ul>
     </section>
 </section>
