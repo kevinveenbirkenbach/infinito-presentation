@@ -9,5 +9,5 @@ services:
       - "5000:5000"
     volumes:
       - ./:/app
-      - ${PRESENTATION_SOURCE_PATH}:/source
+      - ${PRESENTATION_SOURCE_PATH}:/source:ro
     restart: unless-stopped
