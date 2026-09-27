@@ -2,12 +2,12 @@
   <section>
     <h2>Current Situation</h2>
     <blockquote class="fs-2 fragment fade-in">
-      {{ extract_slide("/source/docs/analysis/Situation.md", "Short").content }}
+      {{ extract_slide("content/analysis/Situation.md", "Short").content }}
       <footer>
-        <a target="_blank" href="{{ docs_link("/source/docs/analysis/Situation.md") }}">Situation Analysis</a>
+        <a target="_blank" href="{{ docs_link("content/analysis/Situation.md") }}">Situation Analysis</a>
       </footer>
     </blockquote>
   </section>
   {% from 'macros/list.html.j2' import beaver_list %}
-  {{ beaver_list('Situation Summary', extract_slide('/source/docs/analysis/Situation.md', "Key Points", output_type="list").content, 'fear-right') }}
+  {{ beaver_list('Situation Summary', extract_slide('content/analysis/Situation.md', "Key Points", output_type="list").content, 'fear-right') }}
 </section>

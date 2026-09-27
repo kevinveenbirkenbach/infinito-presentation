@@ -18,14 +18,22 @@ class DocsLinkService(BaseConfigLoader):
         """
         Generate a documentation link from a source file path.
 
-        Converts .md to .html and removes the '/source/' prefix.
+        Converts .md to .html and removes the '/source/' prefix. Paths below
+        'content/' link to the presentation repository, paths below
+        '/source/inventories/' link to the core repository.
 
         Args:
-            source_path (str): The source file path (e.g., '/source/docs/overview/Problem_Statement.md').
+            source_path (str): The source file path (e.g., '/source/roles/web-app-nextcloud/README.md').
 
         Returns:
             str: The generated documentation link.
         """
+        if source_path.startswith("content/"):
+            return self.get("content_base_url") + source_path
+
+        if source_path.startswith("/source/inventories/"):
+            return self.get("code_base_url") + source_path[len("/source/"):]
+
         base_url = self.get("docs_base_url", "/docs/")
         if not base_url.endswith("/"):
             base_url += "/"

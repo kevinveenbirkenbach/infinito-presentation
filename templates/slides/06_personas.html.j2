@@ -1,25 +1,28 @@
 <section id="personas" {{ background('feature/personas') }}>
     <section>
-        <h2>Personas</h2>
+        <h2>Bundles</h2>
         <ul class="scrollable-list fs-6">
-            {% for persona_name, persona in roles('persona-').items() %}
-                <li><a href="#persona-{{ persona_name }}">{{ persona.title }}</a></li>
+            {% for kind in ['servers', 'workstations'] %}
+            {% for bundle_name, bundle in bundles(kind).items() %}
+                <li><a href="#bundle-{{ kind }}-{{ bundle_name }}"><i class="{{ bundle.icon }}"></i> {{ bundle.title }}</a></li>
+            {% endfor %}
             {% endfor %}
         </ul>
     </section>
-    {% for persona_name, persona in roles('persona-').items() %}
-        <section id="persona-{{ persona_name }}">
-            <h3>{{ persona.title }}</h3>
-            {% if persona.meta.galaxy_info %}
+    {% for kind in ['servers', 'workstations'] %}
+    {% for bundle_name, bundle in bundles(kind).items() %}
+        <section id="bundle-{{ kind }}-{{ bundle_name }}">
+            <h3><i class="{{ bundle.icon }}"></i> {{ bundle.title }}</h3>
             <div class="rounded p-4 my-4 bg-dark text-white shadow-sm bg-opacity-75 fs-2">
-                {{ persona.meta.galaxy_info.description }}
+                {{ bundle.description }}
             </div>
-            {% endif %}
+            <p class="fs-6">{{ bundle.roles | join(' · ') }}</p>
             <div class="documentation-link">
-                <a class="doc-btn" target="_blank" href="{{ docs_link(persona.readme) }}">
-                    <i class="fas fa-book"></i> View Documentation
+                <a class="doc-btn" target="_blank" href="{{ docs_link(bundle.path) }}">
+                    <i class="fas fa-book"></i> View Bundle
                 </a>
             </div>
         </section>
+    {% endfor %}
     {% endfor %}
 </section>

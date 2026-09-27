@@ -2,12 +2,12 @@
     <section>
         <h2>Workstation</h2>
         <ul class="scrollable-list fs-6">
-            {% for role_name, role in roles('client-').items() %}
+            {% for role_name, role in roles('dsk-').items() %}
                 <li><a href="#client-{{ role_name }}">{{ role.title }}</a></li>
             {% endfor %}
         </ul>
     </section>
-    {% for role_name, role in roles('client-').items() %}
+    {% for role_name, role in roles('dsk-').items() %}
         <section id="client-{{ role_name }}">
             <h3>{{ role.title }}</h3>
             {% if role.meta.galaxy_info %}

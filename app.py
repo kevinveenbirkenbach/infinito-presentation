@@ -2,6 +2,7 @@ import os
 from flask import Flask, render_template
 from services.market_service import MarketService
 from services.role_service import RoleService
+from services.bundle_service import BundleService
 from services.app_url_service import AppUrlService
 from services.docs_link_service import DocsLinkService
 from services.template_service import TemplateService
@@ -14,12 +15,14 @@ app = Flask(__name__)
 
 # Configuration paths
 CONFIG_PATH = "config.yml"
-MARKETS_PATH = "/source/docs/analysis/market"
+MARKETS_PATH = "content/analysis/market"
 ROLES_PATH = "/source/roles"
+BUNDLES_PATH = "/source/inventories/bundles"
 
 # Initialize Services
 market_service = MarketService(MARKETS_PATH)
 role_service = RoleService(ROLES_PATH)
+bundle_service = BundleService(BUNDLES_PATH)
 app_url_service = AppUrlService(CONFIG_PATH)
 docs_link_service = DocsLinkService(CONFIG_PATH)
 template_service = TemplateService(app.template_folder)
@@ -64,6 +67,12 @@ def docs_link(source_path):
 def roles(prefix=None, required_tags=None):
     """Return roles filtered by prefix and tags."""
     return role_service.list_roles_with_meta(prefix=prefix, required_tags=required_tags)
+
+
+@app.template_global()
+def bundles(kind):
+    """Return inventory bundles of one kind."""
+    return bundle_service.list_bundles(kind)
 
 
 @app.template_global()

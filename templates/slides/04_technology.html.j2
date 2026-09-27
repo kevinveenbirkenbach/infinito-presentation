@@ -3,5 +3,5 @@
   {{ beaver_section('Technology', 'architect') }}
 
   {% from 'macros/list.html.j2' import beaver_list %}
-  {{ beaver_list('Architecture', extract_slide("/source/docs/ARCHITECTURE.md", "Key Points", output_type="list").content, 'builder-right') }}
+  {{ beaver_list('Architecture', extract_slide("content/ARCHITECTURE.md", "Key Points", output_type="list").content, 'builder-right') }}
 </section>

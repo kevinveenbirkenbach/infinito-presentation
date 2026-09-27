@@ -1,3 +1,5 @@
-docs_base_url:  "https://docs.infinito.nexus/"
-app_domain:     "infinito.nexus"
-base_color:     "#662a00"
+docs_base_url:    "https://docs.infinito.nexus/"
+content_base_url: "https://github.com/kevinveenbirkenbach/infinito-presentation/blob/master/"
+code_base_url:    "https://github.com/infinito-nexus/core/tree/main/"
+app_domain:       "infinito.nexus"
+base_color:       "#662a00"
