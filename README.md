@@ -25,7 +25,7 @@ To install the presentation, use **Kevin's Package Manager** under the alias `in
    pkgmgr install infinito-presentation
    ```
 
-   This will set up everything you need, including the necessary dependencies and files to run the presentation.
+   This fetches the presentation. The image is built when you start it.
 
 ### Features ✨
 - **Fully automated slides** showcasing **Infinito.Nexus**.
@@ -45,6 +45,7 @@ This will start a **Flask** server hosting the Reveal.js presentation at `http:/
 The start page asks for the audience. Each audience has its own deck, reachable directly under `/user`, `/investor`, `/customer` and `/developer`. The slides of each deck and their order are defined under `audiences` in [config.yml](config.yml).
 
 ### Deployment 🚢
+
 On an Infinito.Nexus server the role [web-app-navigator](https://github.com/infinito-nexus/core/tree/main/roles/web-app-navigator) installs this repository with the package manager and deploys the presentation.
 
 ### Contributing 💡
